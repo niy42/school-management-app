@@ -1,5 +1,94 @@
 @import "tailwindcss";
 
+<<<<<<< HEAD
+=======
+
+@layer base {
+  @font-face {
+    font-family: 'Avenir';
+    font-weight: normal;
+    font-style: normal;
+    src: url('../assets/fonts/avenir/AvenirLTStd-Book.otf');
+  }
+
+  @font-face {
+    font-family: 'Avenir Bold';
+    font-weight: normal;
+    font-style: normal;
+    src: url('../assets/fonts/avenir/AvenirLTStd-Black.otf');
+  }
+
+  @font-face {
+    font-family: 'Avenir';
+    font-weight: 100;
+    font-style: normal;
+    src: url('../assets/fonts/avenir/Avenir-Light.ttf');
+  }
+
+  @font-face {
+    font-family: 'Avenir';
+    font-weight: 200;
+    font-style: normal;
+    src: url('../assets/fonts/avenir/Avenir-Book.ttf');
+  }
+
+  @font-face {
+    font-family: 'Avenir';
+    font-weight: 300;
+    font-style: normal;
+    src: url('../assets/fonts/avenir/Avenir-Roman.ttf');
+  }
+
+  @font-face {
+    font-family: 'Avenir';
+    font-weight: 350;
+    font-style: normal;
+    src: url('../assets/fonts/avenir/Avenir-Light.ttf');
+  }
+
+  @font-face {
+    font-family: 'Avenir';
+    font-weight: 400;
+    font-style: normal;
+    src: url('../assets/fonts/avenir/Avenir-Medium.ttf');
+  }
+
+  @font-face {
+    font-family: 'Avenir';
+    font-weight: 500;
+    font-style: normal;
+    src: url('../assets/fonts/avenir/Avenir-Heavy.ttf');
+  }
+
+  @font-face {
+    font-family: 'Avenir';
+    font-weight: 600;
+    font-style: normal;
+    src: url('../assets/fonts/avenir/Avenir-Black.ttf');
+  }
+
+  @font-face {
+    font-family: 'Avenir';
+    font-weight: 700;
+    font-style: normal;
+    src: url('../assets/fonts/avenir/Avenir-Black.ttf');
+  }
+
+  @font-face {
+    font-family: 'Avenir';
+    font-weight: 800;
+    font-style: normal;
+    src: url('../assets/fonts/avenir/Avenir-Heavy.ttf');
+  }
+  /* @font-face {
+    font-family: 'Avenir';
+    font-weight: 800;
+    font-style: normal;
+    src: url('../assets/fonts/avenir/Avenir-Black.ttf');
+  } */
+}
+
+>>>>>>> 2db5c856d393f2e5434dad5344cd57c447f4e8bf
 :root {
   --background: #ffffff;
   --foreground: #171717;
