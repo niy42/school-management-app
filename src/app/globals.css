@@ -1,8 +1,5 @@
 @import "tailwindcss";
 
-<<<<<<< HEAD
-=======
-
 @layer base {
   @font-face {
     font-family: 'Avenir';
@@ -88,7 +85,6 @@
   } */
 }
 
->>>>>>> 2db5c856d393f2e5434dad5344cd57c447f4e8bf
 :root {
   --background: #ffffff;
   --foreground: #171717;
