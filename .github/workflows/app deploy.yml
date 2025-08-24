@@ -12,13 +12,6 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
-      - name: Setup SSH
-        run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.EC2_SSH_KEY_BASE64 }}" | base64 -d > ~/.ssh/github-ec2
-          chmod 600 ~/.ssh/github-ec2
-          ssh-keyscan -H ${{ secrets.EC2_HOST }} >> ~/.ssh/known_hosts
-
       - name: Deploy to EC2
         run: |
           ssh -i ~/.ssh/github-ec2 ${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }} << 'EOF'
@@ -41,7 +34,7 @@ jobs:
 
             cd "$APP_DIR"
 
-            npm install --legacy-peer-deps
+            npm ci --legacy-peer-deps
             echo "Setting environment variables..."
             cat > .env <<EOT
             DB_HOST=${{ secrets.DB_HOST }}
