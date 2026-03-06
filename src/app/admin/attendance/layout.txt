@@ -1,0 +1,111 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+'use client';
+import React, { useRef } from 'react';
+import { Typography, Box } from '@mui/material';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { Button } from '@/components/Button';
+import DownloadIcon from '@/modules/shared/assets/svgs/download-icon.svg';
+import { DashboardRoutes } from '@/routes/dashboard.routes';
+import { ActionModal } from '@/components/ActionModal/actionModal';
+import ArrowDown from '@/modules/shared/assets/svgs/caretDown.svg';
+
+interface RoomLayoutProps {
+  children?: React.ReactNode;
+}
+
+export default function RoomLayout({ children }: RoomLayoutProps) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const dateRangeButtonRef = useRef<HTMLButtonElement>(null);
+  const filterTypeButtonRef = useRef<HTMLButtonElement>(null);
+
+  return (
+    <Box className="h-full p-5 space-y-6">
+      {/* Header with dynamic right-side controls */}
+      <Box className="flex items-center justify-between">
+        <Typography className="!text-xxl !font-semibold">Attendance</Typography>
+
+        {pathname === DashboardRoutes.reports && (
+          <Box className="flex items-center gap-3">
+            <>
+              <Button
+                ref={dateRangeButtonRef}
+                isRounded={false}
+                className="flex gap-2 items-center !rounded-lg !border !border-[#D0D5DD] !text-[#022F2F]  !bg-transparent"
+                style={{ position: 'relative' }}
+              >
+                <Typography className="!text-base font-avenir !font-medium "></Typography> Today
+                <ArrowDown />
+              </Button>
+
+              <ActionModal
+                actions={[].map(({ ...option }: any) => ({
+                  ...option,
+                  onClick: () => {},
+                }))}
+                classNames="items-center !gap-0 !p-1 -2"
+                customModalclassNames="!p-0"
+                // width="100%"
+                externalTrigger={dateRangeButtonRef}
+              />
+            </>
+            <>
+              <Button
+                ref={filterTypeButtonRef}
+                isRounded={false}
+                className="flex gap-2 items-center !rounded-lg !border !border-[#D0D5DD] !text-[#022F2F]  !bg-transparent"
+                style={{ position: 'relative' }}
+              >
+                <Typography className="!text-base font-avenir !font-medium "></Typography> Children
+                <ArrowDown />
+              </Button>
+              <ActionModal
+                actions={[].map(({ ...option }: any) => ({
+                  ...option,
+                  onClick: () => {},
+                }))}
+                classNames="items-center !gap-0 !p-1 -2"
+                customModalclassNames="!p-0"
+                externalTrigger={filterTypeButtonRef}
+              />
+            </>
+            <Button
+              className="!rounded-lg"
+              startIcon={<DownloadIcon />}
+              onClick={() => router.push('/admin/rooms/classes/add')}
+            >
+              Download Report (PDF)
+            </Button>
+          </Box>
+        )}
+      </Box>
+
+      {/* Tabs */}
+      <Box className="flex items-center gap-2 !border-b !border-border-lighten w-full">
+        {[
+          { href: DashboardRoutes.attendance, label: 'Children' },
+          { href: DashboardRoutes.teachersAttendance, label: 'Teachers' },
+          { href: DashboardRoutes.reports, label: 'Reports' },
+        ].map((tab) => {
+          const active = pathname === tab.href;
+          return (
+            <Link
+              key={tab.href}
+              href={tab.href}
+              className={`!text-sm !font-normal pb-2 px-3 ${
+                active
+                  ? ' !font-medium !border-b !border-brandColor-active !text-brandColor-active'
+                  : 'text-[#475467]'
+              }`}
+            >
+              {tab.label}
+            </Link>
+          );
+        })}
+      </Box>
+
+      {children}
+    </Box>
+  );
+}

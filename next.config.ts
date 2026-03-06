@@ -1,8 +1,9 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  reactStrictMode: true,
+  reactStrictMode: false,
   turbopack: {
     rules: {
       "*.svg": {
@@ -17,6 +18,17 @@ const nextConfig: NextConfig = {
       use: ["@svgr/webpack"],
     });
     return config;
+  },
+
+    async redirects() {
+    return [
+      {
+        source: "/",
+        destination: "/admin/dashboard",
+        permanent: false,
+      },
+
+    ];
   },
 };
 
